@@ -1,0 +1,71 @@
+{
+  "page1": {
+    "version": "v1",
+    "collection": {
+      "slug": "articles",
+      "kind": "collection",
+      "name": "Articles",
+      "boundModel": null,
+      "source": "custom"
+    },
+    "fields": [
+      { "key": "title", "type": "text", "required": true, "label": "Title", "sort": 0 },
+      { "key": "price", "type": "number", "required": false, "label": "Price", "sort": 1 }
+    ],
+    "locale": "en",
+    "locales": ["en", "ta"],
+    "entries": [
+      {
+        "id": "ent_01",
+        "slug": "first-post",
+        "values": { "title": "First Post", "price": 100 },
+        "publishedAt": "2026-12-16T00:00:00.000Z",
+        "updatedAt": "2026-12-16T00:00:00.000Z"
+      },
+      {
+        "id": "ent_02",
+        "slug": "second-post",
+        "values": { "title": "Second Post", "price": 200 },
+        "publishedAt": "2026-12-16T00:01:00.000Z",
+        "updatedAt": "2026-12-16T00:01:00.000Z"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "pageSize": 2,
+      "pageCount": 2,
+      "total": 3
+    }
+  },
+  "page2": {
+    "version": "v1",
+    "collection": {
+      "slug": "articles",
+      "kind": "collection",
+      "name": "Articles",
+      "boundModel": null,
+      "source": "custom"
+    },
+    "fields": [
+      { "key": "title", "type": "text", "required": true, "label": "Title", "sort": 0 },
+      { "key": "price", "type": "number", "required": false, "label": "Price", "sort": 1 }
+    ],
+    "locale": "en",
+    "locales": ["en", "ta"],
+    "entries": [
+      {
+        "id": "ent_03",
+        "slug": "third-post",
+        "values": { "title": "Third Post", "price": 300 },
+        "publishedAt": "2026-12-16T00:02:00.000Z",
+        "updatedAt": "2026-12-16T00:02:00.000Z"
+      }
+    ],
+    "pagination": {
+      "page": 2,
+      "pageSize": 2,
+      "pageCount": 2,
+      "total": 3
+    }
+  }
+}

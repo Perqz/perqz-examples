@@ -1,0 +1,14 @@
+{
+  "name": "@perqz/content-api-client-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency TypeScript client for the Perqz Content Delivery API (/api/content/v1/*).",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test dist/test/client.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

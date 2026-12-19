@@ -1,0 +1,104 @@
+{
+  "version": "1.0",
+  "queryVectors": [
+    {
+      "name": "locale_populate_fields_sort_page_filters",
+      "slug": "articles",
+      "input": {
+        "locale": "ta",
+        "populate": ["*"],
+        "fields": ["title", "price"],
+        "sort": "price:desc",
+        "page": 1,
+        "pageSize": 25,
+        "filters": {
+          "price": { "$gte": "100" },
+          "category": { "$eq": "news" }
+        }
+      },
+      "expectedPath": "/api/content/v1/collections/articles",
+      "expectedQueryParams": {
+        "locale": "ta",
+        "populate": "*",
+        "fields": "title,price",
+        "sort": "price:desc",
+        "page": "1",
+        "pageSize": "25",
+        "filters[price][$gte]": "100",
+        "filters[category][$eq]": "news"
+      }
+    }
+  ],
+  "collectionVector": {
+    "slug": "articles",
+    "status": 200,
+    "body": {
+      "version": "v1",
+      "collection": {
+        "slug": "articles",
+        "kind": "collection",
+        "name": "Articles",
+        "boundModel": null,
+        "source": "custom"
+      },
+      "fields": [{ "key": "title", "type": "text", "required": true, "label": "Title", "sort": 0 }],
+      "locale": "ta",
+      "locales": ["en", "ta"],
+      "entries": [
+        {
+          "id": "ent_01",
+          "slug": "launch-notes",
+          "values": { "title": "Launch" },
+          "publishedAt": "2026-12-16T00:00:00.000Z",
+          "updatedAt": "2026-12-16T00:00:00.000Z"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "pageSize": 25,
+        "pageCount": 1,
+        "total": 1
+      }
+    },
+    "expected": {
+      "locale": "ta",
+      "entryCount": 1,
+      "firstSlug": "launch-notes",
+      "total": 1
+    }
+  },
+  "errorVectors": [
+    {
+      "name": "unknown_collection_404",
+      "slug": "missing",
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "unknown_collection",
+          "message": "Collection not found"
+        }
+      },
+      "expected": {
+        "status": 404,
+        "code": "unknown_collection",
+        "message": "Collection not found"
+      }
+    },
+    {
+      "name": "invalid_key_401",
+      "slug": "articles",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "invalid_key",
+          "message": "Invalid content key"
+        }
+      },
+      "expected": {
+        "status": 401,
+        "code": "invalid_key",
+        "message": "Invalid content key"
+      }
+    }
+  ]
+}

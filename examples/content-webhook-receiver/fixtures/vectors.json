@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "toleranceSeconds": 300,
+  "userAgent": "Perqz-Content-Functions/1.0",
+  "hmacKey": "perqz-golden-test-key-2026",
+  "vectors": [
+    {
+      "name": "accepted-entry-published",
+      "verdict": "accepted",
+      "expectedOk": true,
+      "expectedReason": null,
+      "timestamp": 1797380000,
+      "nowSeconds": 1797380000,
+      "expectedV1": "fd3880ae5b454301b7288efd5358be7539eb9e953b25e91071c1a288c67a17a0",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Perqz-Content-Functions/1.0",
+        "X-Perqz-Event": "entry.published",
+        "X-Perqz-Delivery": "7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a",
+        "X-Perqz-Signature": "t=1797380000,v1=fd3880ae5b454301b7288efd5358be7539eb9e953b25e91071c1a288c67a17a0"
+      },
+      "rawBody": "{\"id\":\"7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a\",\"event\":\"entry.published\",\"created\":\"2026-12-16T00:00:00.000Z\",\"data\":{\"businessCode\":\"perqz-demo\",\"collection\":\"articles\",\"entrySlug\":\"launch-notes\",\"entryId\":\"entry_01JABC\",\"status\":\"published\",\"at\":\"2026-12-16T00:00:00.000Z\"}}"
+    },
+    {
+      "name": "accepted-entry-updated-pretty",
+      "verdict": "accepted",
+      "expectedOk": true,
+      "expectedReason": null,
+      "timestamp": 1797380000,
+      "nowSeconds": 1797380000,
+      "expectedV1": "1192338f84b07aaaa7534c8a58660c1cb0b87bdfae71f7a8ba169822b381e19f",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Perqz-Content-Functions/1.0",
+        "X-Perqz-Event": "entry.updated",
+        "X-Perqz-Delivery": "8b2e3f4a-5c6d-4e7f-9a8b-0c1d2e3f4a5b",
+        "X-Perqz-Signature": "t=1797380000,v1=1192338f84b07aaaa7534c8a58660c1cb0b87bdfae71f7a8ba169822b381e19f"
+      },
+      "rawBody": "{\n  \"id\": \"8b2e3f4a-5c6d-4e7f-9a8b-0c1d2e3f4a5b\",\n  \"event\": \"entry.updated\",\n  \"created\": \"2026-12-16T00:05:00.000Z\",\n  \"data\": {\n    \"businessCode\": \"perqz-demo\",\n    \"collection\": \"articles\",\n    \"entrySlug\": \"launch-notes\",\n    \"entryId\": \"entry_01JABC\",\n    \"status\": \"draft\",\n    \"at\": \"2026-12-16T00:05:00.000Z\"\n  }\n}"
+    },
+    {
+      "name": "accepted-boundary-300s",
+      "verdict": "accepted",
+      "expectedOk": true,
+      "expectedReason": null,
+      "timestamp": 1797380000,
+      "nowSeconds": 1797380300,
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Perqz-Content-Functions/1.0",
+        "X-Perqz-Event": "entry.published",
+        "X-Perqz-Delivery": "7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a",
+        "X-Perqz-Signature": "t=1797380000,v1=fd3880ae5b454301b7288efd5358be7539eb9e953b25e91071c1a288c67a17a0"
+      },
+      "rawBody": "{\"id\":\"7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a\",\"event\":\"entry.published\",\"created\":\"2026-12-16T00:00:00.000Z\",\"data\":{\"businessCode\":\"perqz-demo\",\"collection\":\"articles\",\"entrySlug\":\"launch-notes\",\"entryId\":\"entry_01JABC\",\"status\":\"published\",\"at\":\"2026-12-16T00:00:00.000Z\"}}"
+    },
+    {
+      "name": "bad_signature-reformatted-body",
+      "verdict": "bad_signature",
+      "expectedOk": false,
+      "expectedReason": "signature_mismatch",
+      "timestamp": 1797380000,
+      "nowSeconds": 1797380000,
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Perqz-Content-Functions/1.0",
+        "X-Perqz-Event": "entry.updated",
+        "X-Perqz-Delivery": "8b2e3f4a-5c6d-4e7f-9a8b-0c1d2e3f4a5b",
+        "X-Perqz-Signature": "t=1797380000,v1=1192338f84b07aaaa7534c8a58660c1cb0b87bdfae71f7a8ba169822b381e19f"
+      },
+      "rawBody": "{\"id\":\"8b2e3f4a-5c6d-4e7f-9a8b-0c1d2e3f4a5b\",\"event\":\"entry.updated\",\"created\":\"2026-12-16T00:05:00.000Z\",\"data\":{\"businessCode\":\"perqz-demo\",\"collection\":\"articles\",\"entrySlug\":\"launch-notes\",\"entryId\":\"entry_01JABC\",\"status\":\"draft\",\"at\":\"2026-12-16T00:05:00.000Z\"}}"
+    },
+    {
+      "name": "bad_signature-1bit-flip",
+      "verdict": "bad_signature",
+      "expectedOk": false,
+      "expectedReason": "signature_mismatch",
+      "timestamp": 1797380000,
+      "nowSeconds": 1797380000,
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Perqz-Content-Functions/1.0",
+        "X-Perqz-Event": "entry.published",
+        "X-Perqz-Delivery": "7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a",
+        "X-Perqz-Signature": "t=1797380000,v1=fd3880ae5b454301b7288efd5358be7539eb9e953b25e91071c1a288c67a17a1"
+      },
+      "rawBody": "{\"id\":\"7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a\",\"event\":\"entry.published\",\"created\":\"2026-12-16T00:00:00.000Z\",\"data\":{\"businessCode\":\"perqz-demo\",\"collection\":\"articles\",\"entrySlug\":\"launch-notes\",\"entryId\":\"entry_01JABC\",\"status\":\"published\",\"at\":\"2026-12-16T00:00:00.000Z\"}}"
+    },
+    {
+      "name": "expired-301s-old",
+      "verdict": "expired",
+      "expectedOk": false,
+      "expectedReason": "timestamp_out_of_tolerance",
+      "timestamp": 1797380000,
+      "nowSeconds": 1797380301,
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Perqz-Content-Functions/1.0",
+        "X-Perqz-Event": "entry.published",
+        "X-Perqz-Delivery": "7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a",
+        "X-Perqz-Signature": "t=1797380000,v1=fd3880ae5b454301b7288efd5358be7539eb9e953b25e91071c1a288c67a17a0"
+      },
+      "rawBody": "{\"id\":\"7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a\",\"event\":\"entry.published\",\"created\":\"2026-12-16T00:00:00.000Z\",\"data\":{\"businessCode\":\"perqz-demo\",\"collection\":\"articles\",\"entrySlug\":\"launch-notes\",\"entryId\":\"entry_01JABC\",\"status\":\"published\",\"at\":\"2026-12-16T00:00:00.000Z\"}}"
+    },
+    {
+      "name": "expired-301s-future",
+      "verdict": "expired",
+      "expectedOk": false,
+      "expectedReason": "timestamp_out_of_tolerance",
+      "timestamp": 1797380000,
+      "nowSeconds": 1797379699,
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Perqz-Content-Functions/1.0",
+        "X-Perqz-Event": "entry.published",
+        "X-Perqz-Delivery": "7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a",
+        "X-Perqz-Signature": "t=1797380000,v1=fd3880ae5b454301b7288efd5358be7539eb9e953b25e91071c1a288c67a17a0"
+      },
+      "rawBody": "{\"id\":\"7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a\",\"event\":\"entry.published\",\"created\":\"2026-12-16T00:00:00.000Z\",\"data\":{\"businessCode\":\"perqz-demo\",\"collection\":\"articles\",\"entrySlug\":\"launch-notes\",\"entryId\":\"entry_01JABC\",\"status\":\"published\",\"at\":\"2026-12-16T00:00:00.000Z\"}}"
+    },
+    {
+      "name": "missing_signature-empty",
+      "verdict": "missing_signature",
+      "expectedOk": false,
+      "expectedReason": "missing_signature",
+      "timestamp": 1797380000,
+      "nowSeconds": 1797380000,
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Perqz-Content-Functions/1.0",
+        "X-Perqz-Event": "entry.published",
+        "X-Perqz-Delivery": "7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a",
+        "X-Perqz-Signature": ""
+      },
+      "rawBody": "{\"id\":\"7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a\",\"event\":\"entry.published\",\"created\":\"2026-12-16T00:00:00.000Z\",\"data\":{\"businessCode\":\"perqz-demo\",\"collection\":\"articles\",\"entrySlug\":\"launch-notes\",\"entryId\":\"entry_01JABC\",\"status\":\"published\",\"at\":\"2026-12-16T00:00:00.000Z\"}}"
+    },
+    {
+      "name": "malformed-uppercase-hex",
+      "verdict": "malformed",
+      "expectedOk": false,
+      "expectedReason": "invalid_signature_header",
+      "timestamp": 1797380000,
+      "nowSeconds": 1797380000,
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Perqz-Content-Functions/1.0",
+        "X-Perqz-Event": "entry.published",
+        "X-Perqz-Delivery": "7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a",
+        "X-Perqz-Signature": "t=1797380000,v1=FD3880AE5B454301B7288EFD5358BE7539EB9E953B25E91071C1A288C67A17A0"
+      },
+      "rawBody": "{\"id\":\"7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a\",\"event\":\"entry.published\",\"created\":\"2026-12-16T00:00:00.000Z\",\"data\":{\"businessCode\":\"perqz-demo\",\"collection\":\"articles\",\"entrySlug\":\"launch-notes\",\"entryId\":\"entry_01JABC\",\"status\":\"published\",\"at\":\"2026-12-16T00:00:00.000Z\"}}"
+    },
+    {
+      "name": "malformed-missing-timestamp",
+      "verdict": "malformed",
+      "expectedOk": false,
+      "expectedReason": "invalid_signature_header",
+      "timestamp": 1797380000,
+      "nowSeconds": 1797380000,
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Perqz-Content-Functions/1.0",
+        "X-Perqz-Event": "entry.published",
+        "X-Perqz-Delivery": "7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a",
+        "X-Perqz-Signature": "v1=fd3880ae5b454301b7288efd5358be7539eb9e953b25e91071c1a288c67a17a0"
+      },
+      "rawBody": "{\"id\":\"7a1d2e3f-4b5c-4d6e-8f7a-9b0c1d2e3f4a\",\"event\":\"entry.published\",\"created\":\"2026-12-16T00:00:00.000Z\",\"data\":{\"businessCode\":\"perqz-demo\",\"collection\":\"articles\",\"entrySlug\":\"launch-notes\",\"entryId\":\"entry_01JABC\",\"status\":\"published\",\"at\":\"2026-12-16T00:00:00.000Z\"}}"
+    }
+  ]
+}

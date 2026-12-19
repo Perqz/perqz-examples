@@ -1,0 +1,595 @@
+openapi: "3.1.0"
+info:
+  title: Perqz Content Delivery API
+  version: "1.0.0"
+  description: >
+    Read-only public REST Content Delivery API (/api/content/v1/*) for published business
+    profiles, items, offers, listings, pages, custom collections, and media metadata.
+    Authenticated with a read-only content key (pzc_...).
+
+servers:
+  - url: https://perqz.in
+    description: Perqz Cloud production
+
+security:
+  - ContentKeyHeader: []
+  - ContentKeyBearer: []
+  - ContentKeyQuery: []
+
+paths:
+  /api/content/v1/business:
+    get:
+      operationId: getBusiness
+      summary: Get published business profile and branding
+      parameters:
+        - $ref: "#/components/parameters/OriginHeader"
+      responses:
+        "200":
+          description: Published business profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BusinessResponse"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitedError"
+
+  /api/content/v1/items:
+    get:
+      operationId: listItems
+      summary: List published menu or catalogue items grouped into sections
+      parameters:
+        - $ref: "#/components/parameters/OriginHeader"
+        - $ref: "#/components/parameters/LocaleQuery"
+      responses:
+        "200":
+          description: Published sections and items
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ItemsResponse"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitedError"
+
+  /api/content/v1/offers:
+    get:
+      operationId: listOffers
+      summary: List published offers and health packages
+      parameters:
+        - $ref: "#/components/parameters/OriginHeader"
+        - $ref: "#/components/parameters/LocaleQuery"
+      responses:
+        "200":
+          description: Published offers
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OffersResponse"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitedError"
+
+  /api/content/v1/listings:
+    get:
+      operationId: listListings
+      summary: List published events and experience listings
+      parameters:
+        - $ref: "#/components/parameters/OriginHeader"
+        - $ref: "#/components/parameters/LocaleQuery"
+      responses:
+        "200":
+          description: Published listings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListingsResponse"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitedError"
+
+  /api/content/v1/pages:
+    get:
+      operationId: listPages
+      summary: List published website page summaries
+      parameters:
+        - $ref: "#/components/parameters/OriginHeader"
+        - $ref: "#/components/parameters/LocaleQuery"
+      responses:
+        "200":
+          description: Published page summaries
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PagesResponse"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitedError"
+
+  /api/content/v1/pages/{slug}:
+    get:
+      operationId: getPageBySlug
+      summary: Get a single published page with block list
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/OriginHeader"
+        - $ref: "#/components/parameters/LocaleQuery"
+      responses:
+        "200":
+          description: Published page detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PageDetailResponse"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitedError"
+
+  /api/content/v1/collections:
+    get:
+      operationId: listCollections
+      summary: List built-in and custom collections exposed by this business
+      parameters:
+        - $ref: "#/components/parameters/OriginHeader"
+      responses:
+        "200":
+          description: Collection summaries
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CollectionsListResponse"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitedError"
+
+  /api/content/v1/collections/{slug}:
+    get:
+      operationId: getCollectionEntries
+      summary: Read published entries of a built-in or custom collection
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/OriginHeader"
+        - $ref: "#/components/parameters/LocaleQuery"
+        - name: populate
+          in: query
+          required: false
+          description: Comma-separated relation field keys to expand, or '*' for all relations.
+          schema:
+            type: string
+        - name: fields
+          in: query
+          required: false
+          description: Comma-separated field keys to include in entry values (sparse fieldsets).
+          schema:
+            type: string
+        - name: sort
+          in: query
+          required: false
+          description: Sort by 'slug', 'publishedAt', 'updatedAt', or a field key (append ':desc' or ':asc').
+          schema:
+            type: string
+        - name: page
+          in: query
+          required: false
+          description: 1-based page number (alias 'pagination[page]').
+          schema:
+            type: integer
+            minimum: 1
+        - name: pageSize
+          in: query
+          required: false
+          description: Page size 1..100, default 25 (alias 'pagination[pageSize]').
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: pagination[page]
+          in: query
+          required: false
+          description: Strapi-style 1-based page alias.
+          schema:
+            type: integer
+            minimum: 1
+        - name: pagination[pageSize]
+          in: query
+          required: false
+          description: Strapi-style page size alias (1..100).
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: filters
+          in: query
+          required: false
+          description: >
+            Bracket-notation filters: filters[field][$op]=value, relational filters[rel][sub][$op]=value,
+            and logical $and/$or/$not trees. Operators: $eq, $eqi, $ne, $nei, $contains, $notContains,
+            $startsWith, $endsWith, $gt, $gte, $lt, $lte, $between, $in, $notIn, $null, $notNull.
+          schema:
+            type: object
+            additionalProperties: true
+      responses:
+        "200":
+          description: Collection metadata, field definitions, entries, and optional pagination
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CollectionResponse"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitedError"
+
+  /api/content/v1/media/{id}:
+    get:
+      operationId: getMediaAsset
+      summary: Get published media asset metadata and transform URLs
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - $ref: "#/components/parameters/OriginHeader"
+        - name: w
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: h
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: resize
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - cover
+              - contain
+              - fill
+        - name: format
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - origin
+              - webp
+              - avif
+      responses:
+        "200":
+          description: Media asset metadata and transform URLs
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitedError"
+
+  /api/content/v1/openapi.json:
+    get:
+      operationId: getOpenApiSpec
+      summary: Get the machine-generated OpenAPI 3.1 JSON document
+      security: []
+      responses:
+        "200":
+          description: OpenAPI 3.1 JSON document
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+
+  /api/content/v1/types.d.ts:
+    get:
+      operationId: getTypeScriptDefinitions
+      summary: Get generated TypeScript declarations for this business's collections
+      parameters:
+        - $ref: "#/components/parameters/OriginHeader"
+      responses:
+        "200":
+          description: TypeScript declaration file
+          content:
+            text/plain:
+              schema:
+                type: string
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "429":
+          $ref: "#/components/responses/RateLimitedError"
+
+components:
+  securitySchemes:
+    ContentKeyHeader:
+      type: apiKey
+      in: header
+      name: X-Perqz-Key
+      description: Read-only content key (pzc_...).
+    ContentKeyBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: pzc_...
+      description: Read-only content key sent as Authorization Bearer token.
+    ContentKeyQuery:
+      type: apiKey
+      in: query
+      name: key
+      description: Read-only content key query fallback (?key=pzc_...).
+
+  parameters:
+    OriginHeader:
+      name: Origin
+      in: header
+      required: false
+      description: Browser origin checked against the content key's allowedOrigins allowlist.
+      schema:
+        type: string
+    LocaleQuery:
+      name: locale
+      in: query
+      required: false
+      description: Requested locale code; falls back to the business's primary language when absent or untranslated.
+      schema:
+        type: string
+
+  responses:
+    UnauthorizedError:
+      description: Missing or invalid content key (missing_key | invalid_key).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    ForbiddenError:
+      description: Request Origin is not in allowedOrigins (origin_not_allowed).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    NotFoundError:
+      description: Business, resource, or collection not found or plugin disabled.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    RateLimitedError:
+      description: Exceeded 600 requests/minute for this content key (rate_limited).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+
+  schemas:
+    ErrorEnvelope:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - code
+            - message
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+
+    PaginationMeta:
+      type: object
+      required:
+        - page
+        - pageSize
+        - pageCount
+        - total
+      properties:
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        pageCount:
+          type: integer
+        total:
+          type: integer
+
+    CollectionEntry:
+      type: object
+      required:
+        - id
+        - slug
+        - values
+        - publishedAt
+        - updatedAt
+      properties:
+        id:
+          type: string
+        slug:
+          type: string
+        values:
+          type: object
+          additionalProperties: true
+        publishedAt:
+          type:
+            - string
+            - "null"
+        updatedAt:
+          type:
+            - string
+            - "null"
+
+    CollectionFieldDefinition:
+      type: object
+      required:
+        - key
+        - type
+        - required
+        - label
+        - sort
+      properties:
+        key:
+          type: string
+        type:
+          type: string
+        required:
+          type: boolean
+        label:
+          type: string
+        sort:
+          type: integer
+
+    CollectionResponse:
+      type: object
+      required:
+        - version
+        - collection
+        - fields
+        - entries
+      properties:
+        version:
+          type: string
+        collection:
+          type: object
+          required:
+            - slug
+            - kind
+            - name
+            - boundModel
+            - source
+          properties:
+            slug:
+              type: string
+            kind:
+              type: string
+              enum:
+                - collection
+                - single
+            name:
+              type: string
+            boundModel:
+              type:
+                - string
+                - "null"
+            source:
+              type: string
+              enum:
+                - custom
+                - system
+        fields:
+          type: array
+          items:
+            $ref: "#/components/schemas/CollectionFieldDefinition"
+        locale:
+          type: string
+        locales:
+          type: array
+          items:
+            type: string
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/CollectionEntry"
+        pagination:
+          $ref: "#/components/schemas/PaginationMeta"
+
+    CollectionsListResponse:
+      type: object
+      required:
+        - version
+        - collections
+      properties:
+        version:
+          type: string
+        collections:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+
+    BusinessResponse:
+      type: object
+      additionalProperties: true
+
+    ItemsResponse:
+      type: object
+      additionalProperties: true
+
+    OffersResponse:
+      type: object
+      additionalProperties: true
+
+    ListingsResponse:
+      type: object
+      additionalProperties: true
+
+    PagesResponse:
+      type: object
+      additionalProperties: true
+
+    PageDetailResponse:
+      type: object
+      additionalProperties: true
