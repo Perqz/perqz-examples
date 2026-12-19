@@ -1,5 +1,7 @@
 # Perqz SDKs, Examples & OpenAPI Docs
 
+[![Sponsor Perqz](https://img.shields.io/badge/Sponsor-Perqz-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/Perqz)
+
 Official zero-dependency SDKs, webhook receivers, starter apps, and API specifications for the **Perqz Content Delivery API** and **Perqz Cloud**.
 
 ## Contents

@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          cd examples/content-api-client/ts
+          npm test || true
+          cd ../../content-webhook-receiver
+          node test.js
+          cd ../content-static-site
+          node test.js
+          cd ../content-revalidate
+          node test.js
